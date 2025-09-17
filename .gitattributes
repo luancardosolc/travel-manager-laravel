@@ -1,0 +1,239 @@
+# =======================
+# Laravel .gitattributes
+# =======================
+# Created following Laravel and Git best practices
+# Handles line endings, language detection, and file processing
+
+# =======================
+# Text Files - Normalize Line Endings
+# =======================
+
+# Auto-detect text files and perform LF normalization
+* text=auto
+
+# Always use LF for these text files
+*.php text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.jsx text eol=lf
+*.tsx text eol=lf
+*.vue text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.sass text eol=lf
+*.less text eol=lf
+*.html text eol=lf
+*.htm text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.sql text eol=lf
+*.csv text eol=lf
+*.env text eol=lf
+*.env.* text eol=lf
+*.log text eol=lf
+*.conf text eol=lf
+*.ini text eol=lf
+*.sh text eol=lf
+*.bash text eol=lf
+*.dockerfile text eol=lf
+Dockerfile text eol=lf
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
+.editorconfig text eol=lf
+composer.json text eol=lf
+composer.lock text eol=lf
+package.json text eol=lf
+package-lock.json text eol=lf
+yarn.lock text eol=lf
+artisan text eol=lf
+
+# =======================
+# Binary Files - No Text Processing
+# =======================
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg binary
+*.webp binary
+*.bmp binary
+*.tiff binary
+*.tif binary
+
+# Fonts
+*.woff binary
+*.woff2 binary
+*.eot binary
+*.ttf binary
+*.otf binary
+
+# Documents
+*.pdf binary
+*.doc binary
+*.docx binary
+*.xls binary
+*.xlsx binary
+*.ppt binary
+*.pptx binary
+*.zip binary
+*.tar binary
+*.gz binary
+*.rar binary
+*.7z binary
+
+# Audio/Video
+*.mp3 binary
+*.mp4 binary
+*.avi binary
+*.mov binary
+*.wmv binary
+*.flv binary
+*.wav binary
+
+# Archives and Executables
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+
+# =======================
+# Language Detection for GitHub
+# =======================
+
+# Mark vendor directory as vendored to exclude from language stats
+/vendor/** linguist-vendored
+/node_modules/** linguist-vendored
+/public/build/** linguist-vendored
+/public/hot linguist-vendored
+/storage/framework/** linguist-vendored
+/storage/logs/** linguist-vendored
+/bootstrap/cache/** linguist-vendored
+
+# Documentation files
+*.md linguist-documentation
+docs/** linguist-documentation
+/resources/docs/** linguist-documentation
+
+# Generated files
+*.min.js linguist-generated
+*.min.css linguist-generated
+/public/js/app.js linguist-generated
+/public/css/app.css linguist-generated
+/public/mix-manifest.json linguist-generated
+/_ide_helper.php linguist-generated
+/_ide_helper_models.php linguist-generated
+/.phpstorm.meta.php linguist-generated
+
+# Test files
+tests/** linguist-documentation
+
+# =======================
+# File Processing Rules
+# =======================
+
+# Treat these as text even if they don't have extensions
+LICENSE text
+README text
+CHANGELOG text
+CONTRIBUTING text
+INSTALL text
+NEWS text
+TODO text
+AUTHORS text
+NOTICE text
+
+# Configuration files
+.editorconfig text
+.gitignore text
+.gitattributes text
+.env.example text
+.htaccess text
+
+# Laravel specific files
+artisan text
+composer.json text
+composer.lock text
+webpack.mix.js text
+vite.config.js text
+tailwind.config.js text
+phpunit.xml text
+
+# =======================
+# Diff Settings
+# =======================
+
+# Use PHP syntax highlighting for .blade.php files
+*.blade.php diff=php
+
+# Use specific drivers for common file types
+*.css diff=css
+*.html diff=html
+*.js diff=javascript
+*.json diff=json
+*.md diff=markdown
+*.php diff=php
+*.py diff=python
+*.rb diff=ruby
+*.xml diff=xml
+
+# =======================
+# Merge Settings
+# =======================
+
+# Don't merge these files, always take newer version
+composer.lock merge=ours
+package-lock.json merge=ours
+yarn.lock merge=ours
+
+# =======================
+# Archive Settings
+# =======================
+
+# Files to exclude from export archives (git archive)
+.gitattributes export-ignore
+.gitignore export-ignore
+.github/ export-ignore
+tests/ export-ignore
+phpunit.xml export-ignore
+.env.testing export-ignore
+docker/ export-ignore
+docs/ export-ignore
+README.md export-ignore
+CONTRIBUTING.md export-ignore
+CHANGELOG.md export-ignore
+.styleci.yml export-ignore
+
+# =======================
+# Security
+# =======================
+
+# Ensure these files are never included in archives
+.env export-ignore
+.env.* export-ignore
+*.key export-ignore
+*.pem export-ignore
+id_rsa export-ignore
+id_dsa export-ignore
+*.p12 export-ignore
+
+# =======================
+# Performance
+# =======================
+
+# Large files that should use Git LFS (if configured)
+# Uncomment and adjust as needed for your project
+# *.psd filter=lfs diff=lfs merge=lfs -text
+# *.ai filter=lfs diff=lfs merge=lfs -text
+# *.zip filter=lfs diff=lfs merge=lfs -text
+# *.tar.gz filter=lfs diff=lfs merge=lfs -text
+
+# =======================
+# End of .gitattributes
+# =======================

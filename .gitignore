@@ -1,0 +1,472 @@
+# =======================
+# Laravel .gitignore
+# =======================
+# Created following Laravel and industry best practices
+# Covers: Laravel, PHP, Node.js, IDEs, OS files, Docker, and security
+
+# =======================
+# Laravel Framework
+# =======================
+
+# Environment Configuration
+.env*
+!.env.example
+!.env.testing.example
+
+# Application
+/app/storage/
+/bootstrap/compiled.php
+/bootstrap/cache/*
+!/bootstrap/cache/.gitkeep
+
+# Storage Directories
+/storage/app/*
+!/storage/app/.gitkeep
+!/storage/app/public/.gitkeep
+/storage/debugbar/
+/storage/framework/cache/*
+!/storage/framework/cache/.gitkeep
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitkeep
+/storage/framework/testing/*
+!/storage/framework/testing/.gitkeep
+/storage/framework/views/*
+!/storage/framework/views/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/clockwork/
+/storage/telescope/
+
+# Public Storage Link
+/public/storage
+
+# Laravel Specific Files
+/vendor/
+auth.json
+.phpunit.result.cache
+.phpunit.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+
+# Laravel Telescope
+/public/vendor/telescope/
+telescope-toolbar.js
+
+# Laravel Nova
+/.nova
+/nova/
+
+# Laravel Vapor
+.vapor/
+
+# Laravel Sail
+docker-compose.override.yml
+
+# Laravel Pail
+/storage/pail
+
+# =======================
+# PHP
+# =======================
+
+# Composer
+/vendor/
+composer.phar
+composer.lock
+# Uncomment the next line if you don't want to track composer.lock in teams
+# composer.lock
+
+# PHP CS Fixer
+.php_cs
+.php_cs.cache
+.php-cs-fixer.cache
+
+# PHPUnit
+.phpunit.result.cache
+/coverage/
+/coverage.xml
+/coverage.clover
+/phpunit.xml
+# Keep phpunit.xml.dist for project standards
+# /phpunit.xml.dist
+
+# PHP Storm/IntelliJ
+.phpstorm.meta.php
+_ide_helper.php
+_ide_helper_models.php
+
+# PHP specific
+*.php~
+*.phps
+
+# =======================
+# Frontend Assets
+# =======================
+
+# Node.js
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.yarn-integrity
+.npm
+
+# Build outputs
+/public/hot
+/public/build/
+/public/css/
+/public/js/
+/public/mix-manifest.json
+/public/assets/
+
+# Vite
+/vite.config.js.timestamp-*
+
+# =======================
+# IDEs and Editors
+# =======================
+
+# Visual Studio Code
+/.vscode/
+!/.vscode/settings.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+!/.vscode/extensions.json
+*.code-workspace
+
+# IntelliJ IDEA / PhpStorm
+/.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Atom
+.atom/
+
+# Nova
+/.nova/
+
+# Fleet
+/.fleet/
+
+# Zed
+/.zed/
+
+# =======================
+# Operating Systems
+# =======================
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Icon?
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =======================
+# Version Control
+# =======================
+
+# Git
+*.orig
+*.rej
+
+# SVN
+.svn/
+
+# Mercurial
+.hg/
+.hgignore
+
+# =======================
+# Logs and Databases
+# =======================
+
+# Log files
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+
+# Database dumps
+*.sql
+*.dump
+
+# =======================
+# Security & Sensitive Data
+# =======================
+
+# SSL Certificates
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+*.jks
+
+# SSH Keys
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*.pub
+
+# Environment secrets
+.secrets
+secrets.json
+private.json
+config.production.json
+
+# Authentication files
+auth.json
+.auth
+
+# =======================
+# Docker
+# =======================
+
+# Docker override files
+docker-compose.override.yml
+docker-compose.override.yaml
+docker-compose.prod.yml
+docker-compose.production.yml
+.dockerignore
+
+# Docker volumes data
+.docker/
+docker-data/
+
+# =======================
+# Testing
+# =======================
+
+# PHPUnit
+/coverage/
+/build/
+coverage.xml
+coverage.html
+.coverage
+htmlcov/
+
+# Codeception
+/tests/_output/
+/tests/_support/_generated/
+
+# Testing databases
+*.test.db
+*.test.sqlite
+testing.sqlite
+
+# Test artifacts
+/tmp/test_*
+.phpunit.cache/
+
+# =======================
+# Backup and Temporary Files
+# =======================
+
+# Backup files
+*.bak
+*.backup
+*.tmp
+*.temp
+.backup/
+backups/
+
+# Temporary files
+.tmp/
+tmp/
+temp/
+cache/
+.cache/
+
+# Archives
+*.zip
+*.tar.gz
+*.tar.bz2
+*.rar
+*.7z
+
+# =======================
+# Development Tools
+# =======================
+
+# Xdebug
+.xdebug/
+
+# Laravel Debugbar
+storage/debugbar/
+
+# Laravel Clockwork
+.clockwork/
+
+# Profiling
+*.prof
+profiler/
+
+# API Documentation
+/public/docs/
+api-docs.json
+swagger.json
+
+# Sentry
+.sentryclirc
+
+# =======================
+# Package Managers
+# =======================
+
+# NPM
+package-lock.json
+# Uncomment if using Yarn
+# yarn.lock
+
+# Bower
+bower_components/
+
+# =======================
+# Analytics and Monitoring
+# =======================
+
+# Google Analytics
+gtag.js
+
+# Error tracking
+.bugsnag
+
+# =======================
+# Custom Application Specific
+# =======================
+
+# Travel Manager specific files
+/storage/travel-documents/
+/storage/receipts/
+/uploads/
+user-uploads/
+
+# API keys and external service configs
+*.api-key
+services.json
+external-configs/
+
+# Reports and exports
+/exports/
+/reports/
+*.xlsx
+*.csv
+*.pdf
+
+# Mail templates compiled
+/storage/mail-templates/
+
+# =======================
+# Infrastructure
+# =======================
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Ansible
+*.retry
+
+# Vagrant
+.vagrant/
+
+# =======================
+# Cloud Services
+# =======================
+
+# AWS
+.aws/
+
+# Heroku
+.heroku/
+
+# Laravel Forge
+.forge/
+
+# Serverless
+.serverless/
+
+# =======================
+# Performance and Monitoring
+# =======================
+
+# New Relic
+newrelic.ini
+
+# Blackfire
+.blackfire.yml
+
+# =======================
+# Documentation
+# =======================
+
+# Compiled documentation
+/docs/build/
+/_book/
+
+# =======================
+# Dependencies Lock Files
+# =======================
+# Note: You may want to commit lock files in production
+# but ignore them in development. Adjust as needed.
+
+# Uncomment to ignore lock files completely
+# composer.lock
+# package-lock.json
+# yarn.lock
+
+# =======================
+# End of .gitignore
+# =======================

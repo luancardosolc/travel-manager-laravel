@@ -1,0 +1,99 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: travel-manager-app
+    restart: unless-stopped
+    tty: true
+    environment:
+      SERVICE_NAME: app
+      SERVICE_TAGS: dev
+      REDIS_HOST: redis
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - travel-manager-network
+    depends_on:
+      - db
+      - redis
+
+  webserver:
+    image: nginx:alpine
+    container_name: travel-manager-webserver
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "8000:80"
+      - "8443:443"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
+      - ./docker/nginx/ssl/:/etc/ssl/
+    networks:
+      - travel-manager-network
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    container_name: travel-manager-db
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: travel_manager
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_PASSWORD: password
+      MYSQL_USER: travel_user
+      SERVICE_TAGS: dev
+      SERVICE_NAME: mysql
+    volumes:
+      - travel-manager-db-data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d
+    networks:
+      - travel-manager-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: travel-manager-redis
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --requirepass redis_password
+    volumes:
+      - travel-manager-redis-data:/data
+    networks:
+      - travel-manager-network
+
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: travel-manager-queue
+    restart: unless-stopped
+    environment:
+      SERVICE_NAME: queue
+      REDIS_HOST: redis
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+      - redis
+    networks:
+      - travel-manager-network
+
+networks:
+  travel-manager-network:
+    driver: bridge
+
+volumes:
+  travel-manager-db-data:
+    driver: local
+  travel-manager-redis-data:
+    driver: local
